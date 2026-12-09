@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DripSaint</title>
+<meta name="claude:search" content="A minimal luxury streetwear website for DripSaint, a Christian clothing brand. It has an animated hero, shop, lookbook, story pages and an owner-only site editor, in black, gold and red.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Inter+Tight:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--k:#000;--g:#c6a15b;--r:#7e0a14;--w:#eee9df;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--k);color:var(--w);font:300 15px/1.7 "Inter Tight",Arial,sans-serif}
+h1,h2{font-family:"Bodoni Moda",Didot,serif;font-weight:400;line-height:1}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--g);outline-offset:3px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--k);display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;padding:1.1rem 4vw;border-bottom:1px solid #222}
+nav b{font:400 1.5rem "Bodoni Moda",serif}
+nav div{display:flex;gap:1.5rem;align-items:center}
+nav div:last-child{justify-content:flex-end}
+.hero{height:86vh;position:relative;display:flex;align-items:flex-end;padding:6vw 4vw;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 2s;background:center/cover;animation:zoom 14s ease-in-out infinite alternate}
+.slide.on{opacity:1}
+@keyframes zoom{to{transform:scale(1.12)}}
+.hero>div:last-child{position:relative;animation:rise 1.6s .2s both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+h1{font-size:clamp(3rem,9vw,8rem);max-width:11ch;margin-bottom:2rem}
+.btn{display:inline-block;border:1px solid var(--g);padding:.8rem 2.5rem;transition:.5s}
+.btn:hover{background:var(--g);color:#000}
+.tick{overflow:hidden;white-space:nowrap;border-block:1px solid #222;padding:.8rem 0;color:var(--g)}
+.tick div{display:inline-block;animation:tick 40s linear infinite}
+.tick span{padding:0 3rem}
+@keyframes tick{to{transform:translateX(-50%)}}
+section{padding:8rem 4vw}
+h2{font-size:clamp(2rem,5vw,4rem);margin-bottom:3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:3rem 1px}
+.ph{aspect-ratio:4/5;background:radial-gradient(circle at 50% 35%,#27211a,#090807 70%) center/cover;display:grid;place-items:center;color:#8d8270;transition:filter .6s}
+.card:hover .ph{filter:brightness(1.3)}
+.card p{display:flex;justify-content:space-between;padding:1rem .5rem 0}
+.verse{background:var(--r);text-align:center}
+.verse h2{max-width:20ch;margin:0 auto 2rem}
+.story{max-width:36rem;font-size:1.25rem}
+footer{border-top:1px solid #222;padding:3rem 4vw;color:#999}
+[data-page]{display:none}
+[data-page].show{display:block;animation:rise .9s both}
+#edit{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:9;background:var(--g);color:#000;border:0;padding:.7rem 1.4rem;font:500 14px "Inter Tight",sans-serif;cursor:pointer}
+#panel{position:fixed;inset:0 0 0 auto;width:min(100%,360px);overflow:auto;background:#100e0c;z-index:10;padding:calc(1rem + env(safe-area-inset-top,0px)) 1rem 5rem;border-left:1px solid var(--g)}
+#panel label{display:block;margin-top:1rem}
+#panel input,#panel textarea{width:100%;background:#000;color:var(--w);border:1px solid #444;padding:.5rem;font:inherit}
+#panel button{margin:1rem .5rem 0 0;padding:.5rem 1rem;background:none;color:var(--w);border:1px solid var(--g);cursor:pointer}
+[hidden]{display:none!important}
+.film{display:grid}.film>*{grid-area:1/1}
+.scene{position:relative;height:75vh;overflow:hidden;border-bottom:1px solid var(--g);background:radial-gradient(ellipse at 50% 100%,#4a0a10,#000 70%);animation:melt 3s 9s forwards}
+@keyframes melt{to{filter:blur(30px);opacity:0;visibility:hidden}}
+.words{align-self:center;animation:appear 3s 10s both}
+@keyframes appear{from{opacity:0;filter:blur(20px)}}
+.walker{position:absolute;bottom:4%;width:clamp(90px,16vw,180px);animation:walk 8s var(--d) linear both}
+@keyframes walk{0%{left:-35%}40%,62%{left:var(--x)}100%{left:110%}}
+.walker svg{width:100%;overflow:visible}
+.leg{transform-origin:60px 135px;animation:step .45s ease-in-out infinite alternate}
+.leg+.leg{animation-direction:alternate-reverse}
+@keyframes step{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
+.gasp{opacity:0;animation:gasp 8s var(--d) both}
+@keyframes gasp{0%,40%,66%,100%{opacity:0;translate:0 12px}45%,62%{opacity:1;translate:0 0}}
+.editing .scene{display:none}.editing .words{animation:none}
+@media(prefers-reduced-motion:reduce){.scene{display:none}}
+@media(max-width:620px){nav{grid-template-columns:1fr;justify-items:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.scene{animation-delay:11s}.words{animation-delay:12s}
+.scene:before,.scene:after{content:"";position:absolute;top:-10%;left:20%;width:22%;height:120%;background:linear-gradient(#c6a15b55,transparent);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);transform-origin:top;animation:sweep 4s ease-in-out infinite alternate}
+.scene:after{left:60%;animation-delay:-4s}
+@keyframes sweep{from{rotate:25deg}to{rotate:-25deg}}
+.flash{position:absolute;width:90px;height:90px;border-radius:50%;background:radial-gradient(#fff,transparent 65%);opacity:0;animation:flash 2.3s infinite}
+@keyframes flash{4%{opacity:1}9%{opacity:0}}
+.caption{position:absolute;top:8%;width:100%;text-align:center;font:clamp(2rem,6vw,5rem) "Bodoni Moda",serif;opacity:0;animation:cap 3.6s both}
+@keyframes cap{0%{opacity:0;letter-spacing:.3em;filter:blur(12px)}25%,75%{opacity:1;filter:none}100%{opacity:0}}
+.w{display:inline-block;animation:appear .9s both}
+.chap{border-left:1px solid var(--g);padding:0 0 2rem 1.5rem;margin-top:3rem;max-width:36rem}
+.rv{opacity:0;transform:translateY(50px);transition:1s}.rv.in{opacity:1;transform:none}
+.sold{opacity:.5}
+.tabs button[aria-pressed=true]{background:var(--g);color:#000}
+fieldset{border:1px solid #333;margin-top:1rem;padding:0 .8rem .8rem}
+#panel input[type=checkbox]{width:auto}#panel input[type=color]{height:3rem}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+body{transition:background 1s,color 1s}
+[data-page].show{animation:slow 1.8s cubic-bezier(.2,.6,.2,1) both}
+@keyframes slow{from{opacity:0;filter:blur(16px);transform:translateY(24px)}}
+#veil{position:fixed;inset:0;z-index:8;background:var(--k);opacity:0;pointer-events:none;transition:opacity .8s;display:grid;place-items:center;font:2rem "Bodoni Moda",serif}
+#veil.on{opacity:1}
+nav{display:flex;flex-direction:column;align-items:center;gap:.5rem}nav b{order:-1}nav div{flex-wrap:wrap;justify-content:center;gap:.4rem 1.8rem}
+nav a{background:linear-gradient(var(--g),var(--g)) 0 100%/0 1px no-repeat;transition:background-size .8s}nav a:hover{background-size:100% 1px}
+.grid{gap:4rem 1.5rem}
+.rv{transition:opacity 1.8s,transform 1.8s}
+.card{cursor:pointer}.card .ph{filter:blur(9px) brightness(.8);transition:filter 1.4s,transform 1.4s}
+.card:hover .ph,.card:focus-visible .ph{filter:none;transform:scale(1.02)}
+dialog{margin:auto;width:min(92vw,440px);background:var(--k);color:var(--w);border:1px solid var(--g);padding:1.5rem}
+dialog[open]{animation:slow 1.4s both}dialog::backdrop{background:#000b;backdrop-filter:blur(12px)}
+dialog h2{font-size:2rem;margin:1rem 0}
+.plain{background:none;color:inherit;border:1px solid var(--g);padding:.6rem 1.5rem;font:inherit;cursor:pointer;margin-top:1rem}
+.text{max-width:40rem;margin:auto;text-align:center;min-height:55vh}.text p{white-space:pre-line;font-size:1.15rem}
+footer{text-align:center}
+#brand{background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+#hint{position:absolute;left:1rem;top:1rem;max-width:6.5rem;font-size:12px;line-height:1.4;color:var(--g);border-left:1px solid var(--g);padding-left:.6rem;pointer-events:none;animation:hint 6s 1s both}
+@keyframes hint{0%{opacity:0;translate:-10px 0}15%,75%{opacity:1;translate:0 0}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#hint{animation:hint 6s step-end both!important}}
+#menu{position:fixed;top:0;bottom:0;left:0;width:min(80vw,300px);flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:center;gap:1.6rem;padding:2rem;background:var(--k);border-right:1px solid var(--g);font:1.5rem "Bodoni Moda",serif;animation:slow 1s both}
+:root[data-mode=light]{--k:#f6f3ed;--w:#17130f;color-scheme:light}
+[data-mode=light] .ph{background-color:#e5ded0;background-image:radial-gradient(circle,#fff8,transparent 70%);color:#5c5346}
+[data-mode=light] .verse,[data-mode=light] .hero{color:#fff}[data-mode=light] .hero{background:#17130f}
+[data-mode=light] #panel{background:#fff}[data-mode=light] #panel :is(input,textarea){background:#fff}
+[data-mode=light] .scene{background:#1a0a0b}[data-mode=light] footer{color:#555}
+.card .ph,.card:hover .ph{filter:none}
+[data-mode=light]{--k:#fff}[data-mode=light] .hero{background:#fff;color:#17130f}
+#news{position:fixed;left:1rem;right:1rem;bottom:calc(4.5rem + env(safe-area-inset-bottom,0px));max-width:420px;z-index:7;background:var(--k);border:1px solid var(--g);box-shadow:0 10px 40px #0003;padding:1.2rem;animation:slow 1.5s 2s both}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:3rem}
+.f{display:block;width:100%;max-width:24rem;margin:.6rem auto;padding:.8rem;background:none;color:inherit;border:1px solid #888;font:inherit}
+.row{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid #8884;padding:1rem 0;text-align:left}
+#news{top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:min(92vw,560px);max-width:none;max-height:85vh;overflow:auto;padding:3rem 2rem;text-align:center;font:1.8rem/1.4 "Bodoni Moda",serif;box-shadow:0 0 0 100vmax #0007;animation:appear 1.5s 2s both}
+#news .plain{font:15px "Inter Tight",sans-serif}
+[data-page=signup] .text{max-width:60rem;min-height:85vh;display:flex;flex-direction:column;justify-content:center}
+[data-page=signup] h2{font-size:clamp(3.5rem,10vw,8rem)}
+[data-page=signup] .f{max-width:36rem;padding:1.3rem;font-size:1.2rem}
+[data-page=signup] .plain{align-self:center;padding:1rem 3.5rem;font-size:1.2rem}
+#edit{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:11;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;background:var(--k);border-top:1px solid var(--g);padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom,0px))}
+#bar .plain{margin:0}
+.visual [data-key]{outline:1px dashed var(--g);cursor:move;touch-action:none}
+.visual .scene{display:none}.visual .words,.visual .w,.visual .rv{animation:none;opacity:1;transform:none}
+.pic{display:block;width:min(80vw,360px);margin:1rem auto;position:relative}
+.calm *{animation:none!important;transition:none!important}.calm .scene{display:none}.calm .rv{opacity:1;transform:none}.calm #hint{display:none}
+.big{zoom:1.2}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem;margin:1rem 0}
+.stats div{border:1px solid var(--g);padding:1rem}.stats b{display:block;font:2rem "Bodoni Moda",serif}
+</style>
+</head>
+<body>
+<nav><b><button id="brand" aria-expanded="false" aria-controls="menu">DripSaint</button></b><span id="hint">Tap DripSaint for more</span><div><a href="#shop">Shop</a><a href="#story">Story</a></div><div id="menu" hidden><a href="#home">Home</a><a href="#lookbook">Lookbook</a><a href="#faith">Faith</a><a href="#sizes">Size guide</a><a href="#faq">Questions</a><a href="#basket" id="count">Basket (0)</a><a href="#signup">Sign up</a><a href="#contact">Contact</a><a href="#staff" id="stafflink" hidden>Staff</a><button class="plain" id="gear" aria-haspopup="dialog">Settings</button></div></nav>
+<main id="app"></main>
+<footer>DripSaint. Established 2025.</footer>
+<dialog id="settings"><h2>Settings</h2><button class="plain" id="mode"></button> <button class="plain" data-pref="big">Larger text</button> <button class="plain" data-pref="calm">Reduce animation</button> <button class="plain" data-pref="nonews">Newsletter pop-up on or off</button> <button class="plain" id="empty">Empty basket</button><p id="pmsg" role="status"></p> <form method="dialog"><button class="plain">Close</button></form></dialog>
+<dialog id="view"></dialog>
+<div id="news" role="region" aria-label="Newsletter">Do you want to join the DripSaint newsletter?<br><a class="plain" href="#signup" style="display:inline-block">Yes, sign me up</a> <button class="plain" id="no">No thanks</button><br><button class="plain" id="newsmode">Switch dark or light</button><br><small>Tap DripSaint at the top for more.</small></div>
+<div id="bar" hidden><span id="bmsg" role="status">Tap text to type. Drag to move.</span><label class="plain">Add picture<input type="file" accept="image/*" id="addpic" hidden></label><button class="plain" id="bsave">Save</button><button class="plain" id="breset">Reset this page</button><button class="plain" id="bdone">Done</button></div>
+<div id="veil" aria-hidden="true">DripSaint</div>
+<button id="edit" hidden>Edit site</button>
+<aside id="panel" hidden aria-label="Site editor"></aside>
+<script>
+let S={headline:"Clothed in grace",banner:"New collection coming soon",verse:"For we walk by faith, not by sight.",ref:"2 Corinthians 5:7, KJV",story:"DripSaint is a Christian clothing brand founded in 2025. Considered streetwear for people who carry their faith with them.",
+hero1:"",hero2:"",chapters:"2025: DripSaint begins.\nThe colours: black, gold and red.\nNext: the first collection.",faithText:"Faith sits at the centre of DripSaint. We want what you wear to remind you who you belong to.",sizes:"Our size guide is coming soon.",faq:"Delivery and returns details are coming soon.",contact:"Our contact details are coming soon.",gold:"#c6a15b",red:"#7e0a14",back:"#000000",speed:"40",showTick:true,showVerse:true,showScene:true,
+shopPay:"",products:["Heavyweight hoodie","Boxy tee","Tracksuit top","Tracksuit bottoms","Zip hoodie","Cap"].map(n=>({name:n,price:"Coming soon",img:""}))};
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const bg=u=>/^\/_blob\/[\w-]+$/.test(u)?`style="background-image:url(${u})"`:"";
+const card=p=>`<article class="card rv ${p.sold?"sold":""}" tabindex="0" role="button" data-n="${S.products.indexOf(p)}"><div class="ph" ${bg(p.img)}>${p.img?"":"Photo coming"}</div><p><span>${esc(p.name)}</span><span>${p.sold?"Sold out":esc(p.price)}</span></p></article>`;
+const grid=a=>`<div class="grid">${a.map(card).join("")}</div>`;
+const verse=()=>!S.showVerse?"":`<section class="verse"><h2>“${esc(S.verse)}”</h2><p>${esc(S.ref)}</p></section>`;
+const hero=(u,d,on)=>`<div class="slide ${on}" ${bg(u)||`style="background:radial-gradient(circle at ${d},#7e0a14aa,transparent 45%),radial-gradient(circle at 25% 20%,#c6a15b44,transparent 40%)"`}></div>`;
+const walker=(c,i)=>`<div class="walker" style="--d:${i*.9}s;--x:${80-i*15}%"><svg viewBox="0 0 120 230"><g class="gasp"><text x="60" y="-8" text-anchor="middle" fill="#c6a15b" font-size="22">*gasp!*</text></g><g stroke="#d8cdb8" stroke-width="11" stroke-linecap="round" fill="none"><path class="leg" d="M60 135V218"/><path class="leg" d="M60 135V218"/><path d="M60 62V135M60 75L35 115M60 75L93 100"/></g><circle cx="60" cy="34" r="21" fill="#d8cdb8"/><circle cx="53" cy="30" r="3"/><circle cx="69" cy="30" r="3"/><ellipse cx="61" cy="43" rx="5" ry="7"/><path d="M93 100v-8l-22 16h44L93 92" stroke="#c6a15b" stroke-width="2" fill="none"/><path d="M80 108h26l16 18-11 8-5-6v42H80v-42l-5 6-11-8Z" fill="${c}" stroke="#c6a15b"/></svg></div>`;
+const scene=()=>`<div class="scene" aria-hidden="true">${["#7e0a14","#222","#c6a15b","#eee9df","#a3121f","#444"].map(walker).join("")}${["Wait.","Look at that.","DripSaint."].map((t,i)=>`<div class="caption" style="animation-delay:${i*3.6}s">${t}</div>`).join("")}${[8,30,52,74,90].map((x,i)=>`<i class="flash" style="left:${x}%;top:${25+i*23%50}%;animation-delay:${i*.7}s"></i>`).join("")}</div>`;
+function render(){
+const t=`<span>${esc(S.banner)}</span>`.repeat(10);
+$("#app").innerHTML=`<div data-page="home"><header class="hero">${hero(S.hero1,"75% 40%","on")}${hero(S.hero2,"55% 75%","")}<div><h1>${esc(S.headline)}</h1><a class="btn" href="#shop">Shop the collection</a></div></header>
+<div class="tick" aria-hidden="true" ${S.showTick?"":"hidden"}><div>${t}${t}</div></div><section><h2>First pieces</h2>${grid(S.products.slice(0,3))}</section>${verse()}</div>
+<div data-page="shop"><section><h2>Shop</h2>${grid(S.products)}</section></div>
+<div data-page="lookbook"><section><h2>Lookbook</h2><div class="grid">${S.products.map(p=>`<div class="ph" ${bg(p.img)}>${p.img?"":esc(p.name)}</div>`).join("")}</div></section></div>
+${[["faith","Faith","faithText"],["sizes","Size guide","sizes"],["faq","Questions","faq"],["contact","Contact","contact"]].map(([id,t,k])=>`<div data-page="${id}"><section class="text"><h2>${t}</h2><p>${esc(S[k])}</p></section>${id==="faith"?verse():""}</div>`).join("")}${S.products.map((p,i)=>`<div data-page="item-${i}"><section class="two"><div class="ph" ${bg(p.img)}>${p.img?"":"Photo coming"}</div><div><h2>${esc(p.name)}</h2><p>${p.sold?"Sold out":esc(p.price)}</p><label>Size <select class="f" style="margin:.5rem 0" id="size-${i}"><option>S</option><option>M</option><option>L</option><option>XL</option></select></label>${p.sold?"":`<button class="plain" data-add="${i}">Add to cart</button> <button class="plain" data-buy="${i}">Buy now</button>`}<h3>Description</h3><p style="white-space:pre-line">${esc(p.desc||"Description coming soon.")}</p><h3>Reviews</h3><p style="white-space:pre-line">${esc(p.reviews||"No reviews yet.")}</p></div></section></div>`).join("")}
+<div data-page="basket"><section class="text"><h2>Checkout</h2><div id="cart"></div></section></div>
+<div data-page="signup"><section class="text"><h2>Sign up</h2>${/^https:\/\/\S+$/.test(S.newsForm||"")?`<a class="btn" target="_blank" rel="noopener" href="${esc(S.newsForm)}">Join the newsletter</a><p>Or send your details here.</p>`:""}<p>Join the newsletter. DripSaint will see the name and email you send.</p><input class="f" id="sname" placeholder="Your name" aria-label="Your name" autocomplete="name"><input class="f" id="smail" type="email" placeholder="Email" aria-label="Email" autocomplete="email"><button class="plain" data-join="1">Sign up</button><p id="smsg" role="status"></p></section></div><div data-page="staff"><section class="text">${isStaff?`<h2>Staff</h2><p>Open views online now: <b id="online">${online}</b></p><button class="plain" data-edit="1">Edit products and settings</button> <button class="plain" data-visual="1">Edit on the page</button><div class="stats"><div><b>${S.products.length}</b>Products</div><div><b>${S.products.filter(p=>p.sold).length}</b>Sold out</div><div><b>${S.products.filter(p=>!p.pay).length}</b>Missing payment link</div><div><b id="subs">…</b>Sign-ups</div></div>
+<button class="plain" data-copy="1">Copy sign-up emails</button><textarea class="f" id="emails" hidden aria-label="Sign-up emails"></textarea>
+<h3>Staff notes</h3><textarea class="f" id="notes" rows="5" aria-label="Staff notes" placeholder="Jobs, stock reminders, ideas"></textarea><button class="plain" data-notes="1">Save notes</button>
+<h3>Team list</h3><div id="team"></div><input class="f" id="tname" placeholder="Staff name" aria-label="Staff name"><input class="f" id="trole" placeholder="Role" aria-label="Role"><button class="plain" data-staff="1">Add staff</button><p id="tmsg" role="status">This list is a record only. To give someone staff access, share this page with them as an editor.</p>`:"<h2>Staff only</h2>"}</section></div><div data-page="story"><div class="film ${S.showScene?"":"editing"}"><section class="words"><h2>Our story</h2><p class="story">${S.story.split(" ").map((w,i)=>`<span class="w" style="animation-delay:${(S.showScene?12.5:0)+i*.12}s">${esc(w)}&nbsp;</span> `).join("")}</p>${S.chapters.split("\n").map(c=>`<p class="chap rv">${esc(c)}</p>`).join("")}</section>${S.showScene?scene():""}</div>${verse()}</div>`;
+const hex=c=>/^#[0-9a-f]{6}$/i.test(c),R=document.documentElement.style;
+[["--g",S.gold],["--r",S.red],["--k",S.back]].forEach(([k,v])=>hex(v)&&R.setProperty(k,v));
+if(document.documentElement.dataset.mode==="light")R.removeProperty("--k");
+$(".tick div").style.animationDuration=(+S.speed||40)+"s";
+const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add("in")));
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+apply();cart();route();if(isStaff){team();dash()}}
+function layout(){let l={};try{l=JSON.parse(S.layout||"{}")}catch(e){}return{text:l.text||{},pos:l.pos||{},pics:l.pics||[]}}
+function apply(){const L=layout();document.querySelectorAll("[data-page]").forEach(pg=>{const n=pg.dataset.page;if(n==="staff"||n==="basket")return;
+L.pics.filter(p=>p.page===n&&/^\/_blob\/[\w-]+$/.test(p.url)).forEach(p=>{const i=new Image();i.src=p.url;i.alt="";i.className="pic";i.draggable=false;i.dataset.key=n+"|pic|"+p.url;pg.append(i)});
+pg.querySelectorAll("h1,h2,h3,p,a.btn,.card span").forEach(el=>{if(el.children.length||el.id||el.closest(".scene"))return;el.dataset.key=n+"|"+el.tagName+"|"+el.textContent});
+pg.querySelectorAll("[data-key]").forEach(el=>{const k=el.dataset.key,t=L.text[k],p=L.pos[k];if(typeof t==="string")el.textContent=t;if(p){el.style.position="relative";el.style.left=(+p.x||0)+"%";el.style.top=(+p.y||0)+"px"}})})}
+function route(){const n=location.hash.slice(1),all=[...document.querySelectorAll("[data-page]")],cur=all.find(e=>e.dataset.page===n)||all[0];all.forEach(e=>e.classList.toggle("show",e===cur));scrollTo(0,0)}
+const menu=o=>{$("#menu").hidden=!o;$("#brand").setAttribute("aria-expanded",o)};
+$("#brand").onclick=()=>menu($("#menu").hidden);
+addEventListener("click",e=>{if(!e.target.closest("#brand"))menu(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
+let wait;addEventListener("hashchange",()=>{$("#view").close();$("#veil").classList.add("on");clearTimeout(wait);wait=setTimeout(()=>{route();$("#veil").classList.remove("on")},900)});
+let isStaff=false,online="not available";
+async function team(){try{const s=await joinDb.collection("staff").get();$("#team").innerHTML=s.docs.filter(d=>d.id!=="notes-board").map(d=>`<p>${esc(d.data().name)}, ${esc(d.data().role)} <button class="plain" data-unstaff="${esc(d.id)}">Remove</button></p>`).join("")||"No staff added yet."}catch(e){$("#team").textContent="The team list couldn’t load."}}
+async function dash(){try{const s=await joinDb.collection("signups").get();$("#subs").textContent=s.docs.length;$("#emails").value=s.docs.map(d=>d.data().email).join("\n")}catch(e){$("#subs").textContent="?"}
+try{const n=await joinDb.doc("staff/notes-board").get();if(n.exists)$("#notes").value=n.data().notes||""}catch(e){}}
+let basket=[],joinDb=null,uid=null;
+try{const x=JSON.parse(localStorage.getItem("basket"));if(Array.isArray(x))basket=x}catch(e){}
+const link=u=>/^https:\/\/\S+$/.test(u||"")?u:"";
+const pay=(u,l)=>link(u)?`<a class="plain" target="_blank" rel="noopener" href="${esc(u)}">${l}</a>`:"<span>Online payment coming soon</span>";
+function cart(){basket=basket.filter(x=>S.products[x.i]);$("#count").textContent=`Basket (${basket.length})`;try{localStorage.setItem("basket",JSON.stringify(basket))}catch(e){}
+const el=$("#cart");if(!el)return;const total=basket.reduce((t,x)=>t+(parseFloat(String(S.products[x.i].price).replace(/[^\d.]/g,""))||0),0);
+el.innerHTML=basket.length?basket.map((x,n)=>{const p=S.products[x.i];return `<div class="row"><span>${esc(p.name)}, size ${esc(x.size)}<br>${esc(p.price)}</span><span>${pay(p.pay,"Pay for item")} <button class="plain" data-rm="${n}">Remove</button></span></div>`}).join("")+`<p>Total of priced items: £${total.toFixed(2)}</p>${pay(S.shopPay,"Pay for whole basket")}`:`<p>Your basket is empty.</p><a class="plain" href="#shop">Go to shop</a>`}
+function show(e){const c=e.target.closest(".card");if(c)location.hash="item-"+c.dataset.n}
+$("#app").addEventListener("click",async e=>{show(e);const d=e.target.dataset,i=d.add??d.buy;
+if(d.visual){document.body.classList.add("visual");$("#bar").hidden=false;location.hash="home"}
+if(d.copy){const t=$("#emails");t.hidden=false;t.select();try{await navigator.clipboard.writeText(t.value);e.target.textContent="Copied"}catch(x){e.target.textContent="Select the text below to copy"}}
+if(d.notes){try{await joinDb.doc("staff/notes-board").set({notes:$("#notes").value});e.target.textContent="Notes saved"}catch(x){e.target.textContent="Not saved. Try again"}}
+if(d.unstaff){if(!d.sure){d.sure="1";e.target.textContent="Tap again to remove"}else{try{await joinDb.doc("staff/"+d.unstaff).delete();team()}catch(x){e.target.textContent="Not removed. Try again"}}}
+if(d.edit)setTimeout(()=>$("#edit").click());
+if(d.staff){const name=$("#tname").value.trim(),role=$("#trole").value.trim();if(!name)return $("#tmsg").textContent="Enter a staff name.";
+try{await joinDb.collection("staff").doc(String(Date.now())).set({name,role});$("#tname").value=$("#trole").value="";team()}catch(x){$("#tmsg").textContent="Not added. Try again."}}
+if(i!==undefined){basket.push({i:+i,size:$("#size-"+i).value});cart();if(d.buy!==undefined)location.hash="basket";else e.target.textContent="Added to cart"}
+if(d.rm!==undefined){basket.splice(+d.rm,1);cart()}
+if(d.join){const name=$("#sname").value.trim(),email=$("#smail").value.trim(),m=$("#smsg");
+if(!name||!/^\S+@\S+\.\S+$/.test(email))return m.textContent="Enter your name and a full email address.";
+try{await joinDb.doc("signups/"+uid).set({name,email});m.textContent="You’re signed up."}catch(x){m.textContent="Sign-up isn’t available in this view, so nothing was sent."}}});
+$("#app").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest(".card")){e.preventDefault();show(e)}});
+const hint=()=>{const x=$("#hint");x.style.animation="none";void x.offsetWidth;x.style.animation=""};
+$("#newsmode").onclick=()=>$("#mode").click();
+$("#no").onclick=()=>{$("#news").hidden=true;hint();try{localStorage.setItem("nonews","1")}catch(e){}};
+$("#news a").onclick=()=>$("#news").hidden=true;
+function mode(m){document.documentElement.dataset.mode=m;$("#mode").textContent=m==="light"?"Use dark mode":"Use light mode";try{localStorage.setItem("mode2",m)}catch(e){}}
+const read=k=>{try{return localStorage.getItem(k)}catch(e){return null}},write=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+["big","calm"].forEach(k=>document.documentElement.classList.toggle(k,read(k)==="1"));
+write("nonews","0");
+document.querySelectorAll("[data-pref]").forEach(b=>b.onclick=()=>{const k=b.dataset.pref,v=read(k)==="1"?"0":"1";write(k,v);if(k==="nonews")$("#news").hidden=v==="1";else document.documentElement.classList.toggle(k,v==="1");$("#pmsg").textContent=k==="nonews"?`Pop-up ${v==="1"?"off":"on"}.`:`${b.textContent}: ${v==="1"?"on":"off"}.`});
+$("#empty").onclick=()=>{basket=[];cart();$("#pmsg").textContent="Basket emptied."};
+$("#gear").onclick=()=>$("#settings").showModal();
+$("#mode").onclick=()=>{mode(document.documentElement.dataset.mode==="light"?"dark":"light");render()};
+let saved="light";try{saved=localStorage.getItem("mode2")||"light"}catch(e){}mode(saved);
+setInterval(()=>document.querySelectorAll(".slide").forEach(e=>e.classList.toggle("on")),6000);
+render();
+(async()=>{
+const get=n=>window.claude?claude.use(n):null;
+let db=null,user=null,assets=null,ref=null,loaded=false;
+const open=$("#edit");
+try{[db,user,assets]=await Promise.all(["db","user","assets"].map(get))}catch(e){}
+if(db){joinDb=db;try{uid=await user.id()}catch(e){}
+ref=db.doc("site/content");try{const s=await ref.get();if(s.exists)S={...S,...structuredClone(s.data())};loaded=true;render()}catch(e){}}
+try{const room=await get("room");if(room){room.presence({here:true});room.onPeers(c=>{online=c.peers.length;const o=$("#online");if(o)o.textContent=online})}}catch(e){}
+if(!user||!(await user.canEdit()))return;
+isStaff=true;$("#stafflink").hidden=false;render();
+const P=$("#panel"),B=$("#edit");B.hidden=false;
+let tab="Text",past=[],future=[];
+const snap=()=>JSON.stringify(S),mark=()=>{const s=snap();if(past.at(-1)!==s){past.push(s);future=[];if(past.length>50)past.shift()}};
+const field=(k,l,v)=>`<label>${l}<textarea rows="2" data-k="${k}">${esc(v)}</textarea></label>`;
+const input=(k,l,v,t,x="")=>`<label>${l} <input type="${t}" data-k="${k}" ${t==="checkbox"?(v?"checked":""):`value="${esc(v)}"`} ${x}></label>`;
+const up=(k,l)=>assets?`<label>${l}<input type="file" accept="image/*" data-up="${k}"></label>`:"";
+const btn=(a,l,i="")=>`<button data-a="${a}" data-i="${i}">${l}</button>`;
+const views={
+Text:()=>field("headline","Headline",S.headline)+field("banner","Moving banner",S.banner)+field("verse","Verse",S.verse)+field("ref","Verse reference",S.ref)+field("story","Story",S.story)+field("chapters","Timeline (one per line)",S.chapters)+field("faithText","Faith page",S.faithText)+field("sizes","Size guide page",S.sizes)+field("faq","Questions page",S.faq)+field("contact","Contact page",S.contact)+field("newsForm","Newsletter form link (https://)",S.newsForm||""),
+Design:()=>input("gold","Accent colour",S.gold,"color")+input("red","Verse colour",S.red,"color")+input("back","Background (keep it dark)",S.back,"color")+input("speed","Banner seconds per loop",S.speed,"range",'min="10" max="90"')+input("showTick","Show banner",S.showTick,"checkbox")+input("showVerse","Show verse",S.showVerse,"checkbox")+input("showScene","Play story scene",S.showScene,"checkbox")+up("hero1","First hero photo")+up("hero2","Second hero photo"),
+Products:()=>btn("add","Add product")+S.products.map((p,i)=>`<fieldset><legend>Product ${i+1}</legend>`+field(`products.${i}.name`,"Name",p.name)+field(`products.${i}.price`,"Price",p.price)+input(`products.${i}.sold`,"Sold out",p.sold,"checkbox")+up(`products.${i}.img`,"Photo")+field(`products.${i}.desc`,"Description",p.desc||"")+field(`products.${i}.reviews`,"Real customer reviews",p.reviews||"")+field(`products.${i}.pay`,"Payment link (https://)",p.pay||"")+btn("up","Move up",i)+btn("copy","Duplicate",i)+btn("del","Remove",i)+`</fieldset>`).join(""),
+Payments:()=>`<p>Don’t type bank or card numbers into this site. Open an account with a payment provider such as Stripe, add your bank account there, then paste its payment links here. Each product has its own link field under Products.</p>`+field("shopPay","Whole-basket payment link (optional)",S.shopPay),
+Signups:()=>`<p>People who joined:</p><div id="list">Loading…</div>`,
+Backup:()=>`<label>Copy this to back up, or paste a backup<textarea id="bk" rows="12">${esc(snap())}</textarea></label>`+btn("load","Load backup")};
+function form(){P.innerHTML=`<h2 style="font-size:2rem;margin:0">Site editor</h2><p id="msg" role="status">Changes preview live. Save to keep them.</p><div class="tabs">${Object.keys(views).map(n=>`<button data-tab="${n}" aria-pressed="${n===tab}">${n}</button>`).join("")}</div>${views[tab]()}<div>${btn("undo","Undo")}${btn("redo","Redo")}${btn("save","Save")}${btn("close","Close")}</div>`;if(tab==="Signups")signups()}
+async function signups(){let t="Sign-ups can’t be loaded in this view.";try{const s=await db.collection("signups").get();t=s.docs.map(d=>`<p>${esc(d.data().name)}<br>${esc(d.data().email)}</p>`).join("")||"No sign-ups yet."}catch(e){}const l=$("#list");if(l)l.innerHTML=t}
+const put=(k,v)=>{const a=k.split("."),last=a.pop();a.reduce((o,x)=>o[x],S)[last]=v;render()};
+const say=m=>$("#msg").textContent=m;
+B.onclick=()=>{form();P.hidden=false;document.body.classList.add("editing");if(!loaded)say("Preview only: saving isn’t available in this view.")};
+P.addEventListener("focusin",e=>{if(e.target.dataset.k)mark()});
+P.oninput=e=>{const t=e.target;if(t.dataset.k){if(t.type==="checkbox")mark();put(t.dataset.k,t.type==="checkbox"?t.checked:t.value)}};
+P.onchange=async e=>{const k=e.target.dataset.up,f=e.target.files?.[0];if(!k||!f)return;say("Uploading photo…");
+try{const r=await assets.upload(f);mark();put(k,"/_blob/"+r.id);say("Photo added. Press Save.")}catch(x){say("Photo didn’t upload. Try a smaller image.")}};
+P.onclick=async e=>{const t=e.target,a=t.dataset.a,i=+t.dataset.i,L=S.products;
+if(t.dataset.tab){tab=t.dataset.tab;return form()}
+if(!a)return;
+if(a==="close"){P.hidden=true;document.body.classList.remove("editing");return}
+if(a==="save"){if(!loaded)return say("Can’t save here. Open the published link while signed in.");say("Saving…");try{await ref.set(S);say("Saved.")}catch(x){say("Not saved. Press Save again.")}return}
+if(a==="undo"||a==="redo"){const from=a==="undo"?past:future,to=a==="undo"?future:past;if(!from.length)return;to.push(snap());S=JSON.parse(from.pop())}
+else if(a==="load"){try{const d=JSON.parse($("#bk").value);if(!Array.isArray(d.products))throw 0;mark();S={...S,...d}}catch(x){return say("That backup isn’t valid. Paste the whole text.")}}
+else{mark();
+if(a==="add")L.push({name:"New product",price:"£0",img:""});
+if(a==="up"&&i)[L[i-1],L[i]]=[L[i],L[i-1]];
+if(a==="copy")L.splice(i+1,0,{...L[i]});
+if(a==="del")L.splice(i,1)}
+render();form()};
+const on=()=>document.body.classList.contains("visual"),bsay=m=>$("#bmsg").textContent=m,app=$("#app");
+const change=fn=>{const L=layout();fn(L);mark();S.layout=JSON.stringify(L)};
+let drag=null;
+app.addEventListener("click",e=>{if(on()){e.preventDefault();e.stopImmediatePropagation()}},true);
+app.addEventListener("pointerdown",e=>{const el=e.target.closest("[data-key]");if(!on()||!el||el.isContentEditable)return;e.preventDefault();
+drag={el,sx:e.clientX,sy:e.clientY,x:parseFloat(el.style.left)||0,y:parseFloat(el.style.top)||0,moved:false}});
+addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(Math.hypot(dx,dy)>6)drag.moved=true;if(!drag.moved)return;
+const s=drag.el.style,w=drag.el.parentElement.clientWidth;s.position="relative";s.left=(drag.x+dx/w*100)+"%";s.top=(drag.y+dy)+"px"});
+addEventListener("pointercancel",()=>drag=null);
+addEventListener("pointerup",()=>{if(!drag)return;const{el,moved}=drag,k=el.dataset.key;drag=null;
+if(moved)return change(L=>L.pos[k]={x:parseFloat(el.style.left),y:parseFloat(el.style.top)});
+if(el.tagName==="IMG")return;el.contentEditable="true";el.focus();
+el.onblur=()=>{el.contentEditable="false";change(L=>L.text[k]=el.textContent)}});
+$("#addpic").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(!assets)return bsay("Pictures can’t be added in this view.");bsay("Uploading…");
+const page=document.querySelector("[data-page].show").dataset.page;
+try{const r=await assets.upload(f);change(L=>L.pics.push({page,url:"/_blob/"+r.id}));render();bsay("Picture added at the bottom of this page.")}catch(x){bsay("Upload failed. Try a smaller picture.")}};
+$("#bsave").onclick=async()=>{if(!loaded)return bsay("Saving isn’t available in this view.");try{await ref.set(S);bsay("Saved.")}catch(x){bsay("Not saved. Press Save again.")}};
+$("#breset").onclick=()=>{const n=document.querySelector("[data-page].show").dataset.page+"|";change(L=>{for(const o of [L.text,L.pos])for(const k in o)if(k.startsWith(n))delete o[k];L.pics=L.pics.filter(p=>p.page+"|"!==n)});render()};
+$("#bdone").onclick=()=>{document.body.classList.remove("visual");$("#bar").hidden=true;render()};
+})();
+</script>
+</body>
+</html>
